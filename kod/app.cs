@@ -191,7 +191,7 @@ public class MainForm : Form {
 }
 
 static class Program {
-    public const string Version = "2.0";
+    public const string Version = "1.0";
     public static string Dir;
     public static int ShowMsg;
     [DllImport("user32.dll")] static extern int RegisterWindowMessage(string s);
