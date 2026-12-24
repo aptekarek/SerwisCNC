@@ -650,7 +650,7 @@ function setDark(){
   if (canSave) try { store.setItem(KEY + "_d", dark ? "1" : "0"); } catch(e) {}
   applyDark();
 }
-var admin = { repo: "", company: "", author: "", contact: "",
+var admin = { repo: "aptekarek/SerwisCNC", company: "", author: "Aptekarek", contact: "perwolpl@gmail.com",
   text: "Kalendarz serwisów maszyn z przypomnieniami i raportami. Działa bez internetu.", pin: "1234" };
 var FIELDS = { aRepo: "repo", aCompany: "company", aAuthor: "author", aContact: "contact", aText: "text" };
 function showAbout(){
@@ -689,7 +689,7 @@ function saveAdmin(){
 function loadAdmin(){
   try {
     var a = JSON.parse(store.getItem(KEY + "_a") || "{}");
-    for (var k in admin) if (typeof a[k] === "string") admin[k] = a[k];
+    for (var k in admin) if (typeof a[k] === "string" && (a[k] || (k !== "repo" && k !== "author" && k !== "contact"))) admin[k] = a[k];
   } catch(e) {}
   showAbout();
 }
